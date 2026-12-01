@@ -39,7 +39,7 @@ def classification_metrics(y_true, y_pred):
 
 @torch.no_grad()
 def evaluate(model, loader, device, seg_first=False, capsgru=False, gate_floor=1.0, gate_ceil=2.0,
-             dual_pass=False):
+             dual_pass=False, slice_rows=None):
     model.eval()
     dices = []
     gated_dices = []
@@ -83,7 +83,21 @@ def evaluate(model, loader, device, seg_first=False, capsgru=False, gate_floor=1
             else:
                 out = model.forward_single(x)
         pred_mask = (torch.sigmoid(out["seg_logits"]) > 0.5).float()
-        dices.extend(dice_score(pred_mask, seg_gt))
+        batch_dices = dice_score(pred_mask, seg_gt)
+        dices.extend(batch_dices)
+        if slice_rows is not None:
+            # optional per-slice dump (--dump-slices); inert otherwise
+            gt_px = seg_gt.flatten(1).sum(dim=1).cpu().tolist()
+            pred_px = pred_mask.flatten(1).sum(dim=1).cpu().tolist()
+            gt_rank_dump = decode_pirads_ordinal(pirads_bits_gt).cpu().tolist()
+            probs_dump = out["pirads_prob"].cpu().tolist()
+            for i, pid in enumerate(patient_ids):
+                slice_rows.append({
+                    "patient_id": pid, "gt_rank": int(gt_rank_dump[i]),
+                    "gt_lesion_px": int(gt_px[i]), "pred_lesion_px": int(pred_px[i]),
+                    "dice": batch_dices[i],
+                    "prob_ge3": probs_dump[i][1], "prob_ge4": probs_dump[i][2],
+                })
 
         # gated_seg_prob is always computed (see minisegcaps_model.py), even
         # for checkpoints trained without --gated-cascade -- reporting it here
@@ -140,6 +154,11 @@ def main():
                           "ensemble). Only meaningful for checkpoints trained with "
                           "--gate-bypass-prob > 0; results are reported as a separate JSON "
                           "section alongside the standard single-pass metrics.")
+    ap.add_argument("--dump-slices", default=None,
+                     help="optional CSV path: write one row per validation slice (patient_id, "
+                          "gt_rank, gt/pred lesion pixels, Dice, P(rank>=3), P(rank>=4)) for the "
+                          "standard single pass, so patient-level AUROC, paired tests and "
+                          "lesion-only Dice can be computed offline. Does not change metrics.")
     args = ap.parse_args()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -153,8 +172,15 @@ def main():
         ds = SliceCacheDataset(args.data_root, split=args.split, augment=False)
     loader = DataLoader(ds, batch_size=args.batch_size, shuffle=False, num_workers=4)
 
+    slice_rows = [] if args.dump_slices else None
     results = evaluate(model, loader, device, seg_first=args.seg_first_cascade, capsgru=args.capsgru,
-                        gate_floor=args.gate_floor, gate_ceil=args.gate_ceil)
+                        gate_floor=args.gate_floor, gate_ceil=args.gate_ceil, slice_rows=slice_rows)
+    if args.dump_slices:
+        import csv
+        with open(args.dump_slices, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(slice_rows[0].keys()))
+            w.writeheader()
+            w.writerows(slice_rows)
     if args.dual_pass:
         if not args.seg_first_cascade or args.capsgru:
             raise ValueError("--dual-pass requires --seg-first-cascade (without --capsgru)")

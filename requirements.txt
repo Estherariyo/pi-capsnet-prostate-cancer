@@ -1,0 +1,8 @@
+torch==2.8.0
+SimpleITK
+pandas
+scikit-learn
+scipy
+matplotlib
+tqdm
+nibabel

@@ -33,22 +33,25 @@ where `B` is the 6×6×256 bottleneck feature map and `P̃` is the predicted les
 
 ## Results (five-fold patient-level cross-validation, 1476 patients)
 
-| Metric | Reimplemented baseline | This work |
-|---|---:|---:|
-| Segmentation Dice | 0.863 ± 0.006 | 0.860 ± 0.011 |
-| csPCa sensitivity (rank ≥ 3) | 78.7 ± 1.9 % | **82.1 ± 6.6 %** |
-| csPCa specificity (rank ≥ 3) | 60.4 ± 4.4 % | 58.4 ± 6.5 % |
-| Grad-CAM IoU with lesion mask | — | 0.140 |
-| Grad-CAM Dice with lesion mask | — | 0.209 |
+| Metric (mean ± SD) | Reimplemented baseline | Gate disabled | This work |
+|---|---:|---:|---:|
+| Segmentation Dice, lesion-positive slices | 0.373 ± 0.030 | 0.377 ± 0.029 | 0.375 ± 0.031 |
+| csPCa sensitivity (rank ≥ 3) | 75.5 ± 2.6 % | 75.8 ± 3.5 % | 78.8 ± 7.2 % |
+| csPCa specificity (rank ≥ 3) | 60.5 ± 4.4 % | 59.5 ± 5.5 % | 59.0 ± 6.9 % |
+| csPCa patient-level AUROC | 0.764 ± 0.029 | 0.753 ± 0.039 | 0.773 ± 0.052 |
 
-Grad-CAM overlap was computed against ground-truth lesion masks on all 2149 lesion-positive validation slices.
+Over all slices, including lesion-free ones, segmentation Dice is 0.863 ± 0.006 (baseline) and 0.860 ± 0.011 (this work). Grad-CAM overlap with the ground-truth lesion mask, over all 2149 lesion-positive validation slices, is IoU 0.140 and Dice 0.209.
 
-Segmentation is unchanged (paired t-test on per-fold Dice: p ≈ 0.44, 95% CI −0.009 to +0.005). The sequential design gains 3.4 points of sensitivity and gives up 2.0 points of specificity. With five folds these are descriptive estimates, not proof of superiority. Per-fold numbers, confusion matrices and failure cases are in `results/` and in the manuscript.
+**Counting rule.** 17 of the 425 csPCa patients have no lesion pixels inside the fixed 100×100 crop. They are counted as false negatives for every model. Earlier versions of this README counted them as negatives (sensitivity 78.7 % and 82.1 %).
+
+**How to read it.** The sequential design gains 3.3 points of sensitivity and gives up 1.5 points of specificity. Neither the difference on the positives (exact McNemar p = 0.11) nor the overall difference (p = 0.96) is significant, and single training runs varied by several points.
+
+**Bounding-box crop.** Both models were also retrained on a leakage-free crop to the zonal-mask bounding box plus a 15 % margin, which leaves 2 positives without lesion pixels: sensitivity 84.7 % (this work) and 82.8 % (baseline), specificity 57.3 % and 60.4 %, AUROC 0.788 and 0.785. Neither McNemar test is significant (p = 0.38 and p = 0.19). Aggregate numbers are in `results/`, training and evaluation logs in `logs/`.
 
 ## What this is not
 
 - **Not a clinical tool.** Internal cross-validation only; no external cohort, no radiologist study.
-- **Not an ablation.** The comparison isolates parallel versus sequential routing. It does not separate the contributions of the gate, the capsule head and the reconstruction head.
+- **Not a full ablation.** The gate is ablated (gate disabled, and stochastic gate bypass at p = 0.15, 0.3 and 0.5). The capsule head, the reconstruction head and the sampler are held constant and not ablated.
 - **Not a reproduction of Jiang et al.'s published numbers.** Their architecture was reimplemented from the paper (no code was released) and retrained on PI-CAI under this study's protocol.
 - **Not a re-release of PI-CAI data.** The slice cache is regenerated locally from data obtained under PI-CAI's non-commercial CC BY-NC 4.0 terms.
 
@@ -62,7 +65,7 @@ Small or low-contrast lesions on which the segmentation decoder does not activat
 |---|---|
 | `preprocess_picai_cv.py` | Raw PI-CAI volumes → normalised 100×100×3 slice cache (T2W, ADC, zonal mask); ADC resampled onto the T2W grid; intensity clipping at the 0.5th/99.5th percentiles; ISUP-to-rank mapping; patient-level csPCa-stratified fold assignment (seed 42); annotation coverage diagnostic |
 | `build_cv_folds.py` | Materialises `fold{k}/train` and `fold{k}/valid` directories and per-fold rank manifests |
-| `dataset.py` | Slice dataset and training augmentation (random affine: translation ≤ 8 px, scale 0.9–1.1) |
+| `dataset.py` | Slice dataset and training augmentation (random affine: translation ≤ 8 px, scale 0.9–1.1; random horizontal and vertical flips) |
 | `minisegcaps_model.py` | Encoder, decoder, capsule branch, reconstruction head; `forward_seg_first` is the cascade path |
 | `capsule_layers.py` | Primary and convolutional capsule layers, dynamic routing, squash |
 | `losses.py` | 0.5·Dice + 0.5·BCE (segmentation) + capsule margin loss (classification) + 5×10⁻⁴ masked MSE (reconstruction) |
@@ -71,10 +74,20 @@ Small or low-contrast lesions on which the segmentation decoder does not activat
 | `evaluate.py` | Dice; patient-level sensitivity, specificity, accuracy, F1 at rank ≥ 3 and rank ≥ 4 |
 | `grad_cam.py` | Grad-CAM at the shared bottleneck, routed through the cascade forward pass |
 | `run_gradcam_validation.py` | Grad-CAM over every lesion-positive validation slice with overlap statistics |
-| `master_cv_parallel_segfirst.sh` | The exact five-fold run script (train, evaluate, Grad-CAM per fold, one fold per GPU) |
+| `master_cv_parallel_segfirst.sh` | Five-fold run of the proposed cascade (train, evaluate, Grad-CAM per fold, one fold per GPU) |
+| `master_cv_parallel.sh` | Five-fold run of the reimplemented baseline |
+| `master_cv_parallel_segfirst_gateoff.sh` | Gate-disabled ablation (`--gate-floor 1.0 --gate-ceil 1.0`) |
+| `master_cv_parallel_segfirst_bypass.sh`, `run_bypass_ablation.sh` | Stochastic gate-bypass ablation |
+| `preprocess_picai_cv_bbox.py`, `master_cv_bbox_both.sh` | Bounding-box crop; both models retrained on it |
+| `refeval.sh` | Re-scores saved checkpoints and writes per-slice CSVs |
+| `analysis/` | Patient-level analyses behind the revised tables; inputs are the per-slice CSVs from `evaluate.py --dump-slices` and the PI-CAI marksheet |
+| `data_checks/t2w_spacing_from_masks.py` | T2W in-plane spacing, read from the zonal-mask headers |
+| `results/`, `logs/` | Aggregate results; training and evaluation logs |
 | `dataset_sequence.py` | Slice-sequence loader for a later variant; not used by the runs reported here |
 
-Later, optional flags (`--gate-floor`, `--gate-ceil`, `--capsgru`, `--positive-extra-aug`) exist in the code for follow-up experiments. All default to off; the commands below reproduce the reported run.
+`--gate-floor` and `--gate-ceil` default to 1.0 and 2.0, the reported gate; the gate-disabled ablation sets both to 1.0. `--gate-bypass-prob` is used by the bypass ablation and defaults to 0. Other optional flags (`--capsgru`, `--positive-extra-aug`, `--gated-cascade`, `--uncertainty-weighted`) belong to follow-up experiments and default to off.
+
+The shell scripts expect the project under `/workspace/minisegcaps`; edit the paths at the top of each for another location.
 
 ## Reproducing the results
 
@@ -87,7 +100,7 @@ pip install -r requirements.txt
 
 **3. Preprocess and build folds.**
 ```bash
-python3 preprocess_picai_cv.py --picai-root /path/to/picai --labels-root /path/to/picai_labels --out cache/
+python3 preprocess_picai_cv.py --images-root /path/to/picai_images --labels-root /path/to/picai_labels --out-root cache/
 python3 build_cv_folds.py --cv-root cache/
 ```
 
