@@ -1,0 +1,852 @@
+{
+  "models": {
+    "baseline": {
+      "per_fold": [
+        {
+          "fold": 0,
+          "cache": {
+            "tp": 67,
+            "fn": 16,
+            "tn": 124,
+            "fp": 89,
+            "sensitivity": 0.8072289156626506,
+            "specificity": 0.5821596244131455,
+            "accuracy": 0.6452702702702703,
+            "ppv": 0.42948717948717946,
+            "f1": 0.5606694560669455,
+            "n": 296
+          },
+          "marksheet": {
+            "tp": 67,
+            "fn": 18,
+            "tn": 122,
+            "fp": 89,
+            "sensitivity": 0.788235294117647,
+            "specificity": 0.5781990521327014,
+            "accuracy": 0.6385135135135135,
+            "ppv": 0.42948717948717946,
+            "f1": 0.5560165975103735,
+            "n": 296
+          },
+          "auroc_cache": 0.7863566943831665,
+          "auroc_marksheet": 0.779816002230276,
+          "n_lesion_slices": 462,
+          "dice_lesion_slices": 0.3901253917958987,
+          "dice_all_slices": 0.8593689803728845,
+          "n_slices": 4599
+        },
+        {
+          "fold": 1,
+          "cache": {
+            "tp": 62,
+            "fn": 20,
+            "tn": 128,
+            "fp": 85,
+            "sensitivity": 0.7560975609756098,
+            "specificity": 0.6009389671361502,
+            "accuracy": 0.6440677966101694,
+            "ppv": 0.4217687074829932,
+            "f1": 0.5414847161572053,
+            "n": 295
+          },
+          "marksheet": {
+            "tp": 64,
+            "fn": 21,
+            "tn": 127,
+            "fp": 83,
+            "sensitivity": 0.7529411764705882,
+            "specificity": 0.6047619047619047,
+            "accuracy": 0.6474576271186441,
+            "ppv": 0.43537414965986393,
+            "f1": 0.5517241379310345,
+            "n": 295
+          },
+          "auroc_cache": 0.7404099393106607,
+          "auroc_marksheet": 0.7389355742296918,
+          "n_lesion_slices": 417,
+          "dice_lesion_slices": 0.3242498610813152,
+          "dice_all_slices": 0.8580183276774598,
+          "n_slices": 4485
+        },
+        {
+          "fold": 2,
+          "cache": {
+            "tp": 65,
+            "fn": 17,
+            "tn": 123,
+            "fp": 90,
+            "sensitivity": 0.7926829268292683,
+            "specificity": 0.5774647887323944,
+            "accuracy": 0.6372881355932203,
+            "ppv": 0.41935483870967744,
+            "f1": 0.5485232067510548,
+            "n": 295
+          },
+          "marksheet": {
+            "tp": 68,
+            "fn": 17,
+            "tn": 123,
+            "fp": 87,
+            "sensitivity": 0.8,
+            "specificity": 0.5857142857142857,
+            "accuracy": 0.6474576271186441,
+            "ppv": 0.43870967741935485,
+            "f1": 0.5666666666666668,
+            "n": 295
+          },
+          "auroc_cache": 0.7476239551127906,
+          "auroc_marksheet": 0.7510364145658264,
+          "n_lesion_slices": 395,
+          "dice_lesion_slices": 0.3743247337428926,
+          "dice_all_slices": 0.8650883034403157,
+          "n_slices": 4567
+        },
+        {
+          "fold": 3,
+          "cache": {
+            "tp": 62,
+            "fn": 17,
+            "tn": 125,
+            "fp": 91,
+            "sensitivity": 0.7848101265822784,
+            "specificity": 0.5787037037037037,
+            "accuracy": 0.6338983050847458,
+            "ppv": 0.40522875816993464,
+            "f1": 0.5344827586206896,
+            "n": 295
+          },
+          "marksheet": {
+            "tp": 64,
+            "fn": 21,
+            "tn": 121,
+            "fp": 89,
+            "sensitivity": 0.7529411764705882,
+            "specificity": 0.5761904761904761,
+            "accuracy": 0.6271186440677966,
+            "ppv": 0.41830065359477125,
+            "f1": 0.5378151260504201,
+            "n": 295
+          },
+          "auroc_cache": 0.7701593999062354,
+          "auroc_marksheet": 0.7433613445378152,
+          "n_lesion_slices": 404,
+          "dice_lesion_slices": 0.374941358473119,
+          "dice_all_slices": 0.8593562819076206,
+          "n_slices": 4604
+        },
+        {
+          "fold": 4,
+          "cache": {
+            "tp": 65,
+            "fn": 17,
+            "tn": 145,
+            "fp": 68,
+            "sensitivity": 0.7926829268292683,
+            "specificity": 0.6807511737089202,
+            "accuracy": 0.711864406779661,
+            "ppv": 0.48872180451127817,
+            "f1": 0.6046511627906976,
+            "n": 295
+          },
+          "marksheet": {
+            "tp": 66,
+            "fn": 19,
+            "tn": 143,
+            "fp": 67,
+            "sensitivity": 0.7764705882352941,
+            "specificity": 0.680952380952381,
+            "accuracy": 0.7084745762711865,
+            "ppv": 0.49624060150375937,
+            "f1": 0.6055045871559632,
+            "n": 295
+          },
+          "auroc_cache": 0.8226840719111416,
+          "auroc_marksheet": 0.8062745098039217,
+          "n_lesion_slices": 471,
+          "dice_lesion_slices": 0.4024652670261536,
+          "dice_all_slices": 0.8713747928877195,
+          "n_slices": 4707
+        }
+      ],
+      "pooled": {
+        "cache": {
+          "counts": {
+            "tp": 321,
+            "fn": 87,
+            "tn": 645,
+            "fp": 423,
+            "sensitivity": 0.7867647058823529,
+            "specificity": 0.6039325842696629,
+            "accuracy": 0.6544715447154471,
+            "ppv": 0.4314516129032258,
+            "f1": 0.5572916666666666,
+            "n": 1476
+          },
+          "fold_mean": {
+            "sensitivity": 0.7867004913758151,
+            "specificity": 0.6040036515388628,
+            "accuracy": 0.6544777828676134,
+            "f1": 0.5579622600773186
+          },
+          "fold_sd": {
+            "sensitivity": 0.018928207124172265,
+            "specificity": 0.04393499337180753,
+            "accuracy": 0.03242441050106691,
+            "f1": 0.02783466685938949
+          },
+          "auroc_fold_mean": 0.7734468121247989,
+          "auroc_fold_sd": 0.03301527979545094,
+          "auroc_pooled": 0.7675515899243592
+        },
+        "marksheet": {
+          "counts": {
+            "tp": 329,
+            "fn": 96,
+            "tn": 636,
+            "fp": 415,
+            "sensitivity": 0.7741176470588236,
+            "specificity": 0.6051379638439581,
+            "accuracy": 0.6537940379403794,
+            "ppv": 0.4422043010752688,
+            "f1": 0.562874251497006,
+            "n": 1476
+          },
+          "fold_mean": {
+            "sensitivity": 0.7741176470588235,
+            "specificity": 0.6051636199503498,
+            "accuracy": 0.653804397617957,
+            "f1": 0.5635454230628916
+          },
+          "fold_sd": {
+            "sensitivity": 0.02104534567058627,
+            "specificity": 0.04384320143552655,
+            "accuracy": 0.031683323708038225,
+            "f1": 0.02563585279321878
+          },
+          "auroc_fold_mean": 0.7638847690735062,
+          "auroc_fold_sd": 0.028545786907480067,
+          "auroc_pooled": 0.7584059998880618
+        }
+      },
+      "dice": {
+        "lesion_slices_fold_mean": 0.3732213224238758,
+        "lesion_slices_fold_sd": 0.029762963242135326,
+        "all_slices_fold_mean": 0.8626413372571999
+      },
+      "fn_split_marksheet": {
+        "total_fn": 96,
+        "fn_among_17_empty_mask": 9,
+        "fn_with_lesion_mask": 87,
+        "the17_flagged_positive": 8,
+        "the17_n": 17
+      }
+    },
+    "bv1": {
+      "per_fold": [
+        {
+          "fold": 0,
+          "cache": {
+            "tp": 73,
+            "fn": 10,
+            "tn": 108,
+            "fp": 105,
+            "sensitivity": 0.8795180722891566,
+            "specificity": 0.5070422535211268,
+            "accuracy": 0.6114864864864865,
+            "ppv": 0.4101123595505618,
+            "f1": 0.5593869731800766,
+            "n": 296
+          },
+          "marksheet": {
+            "tp": 74,
+            "fn": 11,
+            "tn": 107,
+            "fp": 104,
+            "sensitivity": 0.8705882352941177,
+            "specificity": 0.5071090047393365,
+            "accuracy": 0.6114864864864865,
+            "ppv": 0.4157303370786517,
+            "f1": 0.5627376425855514,
+            "n": 296
+          },
+          "auroc_cache": 0.7859607443859947,
+          "auroc_marksheet": 0.783942012824087,
+          "n_lesion_slices": 462,
+          "dice_lesion_slices": 0.4070889564324853,
+          "dice_all_slices": 0.8488965230848788,
+          "n_slices": 4599
+        },
+        {
+          "fold": 1,
+          "cache": {
+            "tp": 65,
+            "fn": 17,
+            "tn": 119,
+            "fp": 94,
+            "sensitivity": 0.7926829268292683,
+            "specificity": 0.5586854460093896,
+            "accuracy": 0.6237288135593221,
+            "ppv": 0.4088050314465409,
+            "f1": 0.5394190871369295,
+            "n": 295
+          },
+          "marksheet": {
+            "tp": 68,
+            "fn": 17,
+            "tn": 119,
+            "fp": 91,
+            "sensitivity": 0.8,
+            "specificity": 0.5666666666666667,
+            "accuracy": 0.6338983050847458,
+            "ppv": 0.4276729559748428,
+            "f1": 0.5573770491803278,
+            "n": 295
+          },
+          "auroc_cache": 0.7408679720600023,
+          "auroc_marksheet": 0.7434173669467787,
+          "n_lesion_slices": 417,
+          "dice_lesion_slices": 0.3304509803984028,
+          "dice_all_slices": 0.8525748214721481,
+          "n_slices": 4485
+        },
+        {
+          "fold": 2,
+          "cache": {
+            "tp": 62,
+            "fn": 20,
+            "tn": 139,
+            "fp": 74,
+            "sensitivity": 0.7560975609756098,
+            "specificity": 0.6525821596244131,
+            "accuracy": 0.6813559322033899,
+            "ppv": 0.45588235294117646,
+            "f1": 0.5688073394495413,
+            "n": 295
+          },
+          "marksheet": {
+            "tp": 65,
+            "fn": 20,
+            "tn": 139,
+            "fp": 71,
+            "sensitivity": 0.7647058823529411,
+            "specificity": 0.6619047619047619,
+            "accuracy": 0.6915254237288135,
+            "ppv": 0.47794117647058826,
+            "f1": 0.588235294117647,
+            "n": 295
+          },
+          "auroc_cache": 0.769094240238177,
+          "auroc_marksheet": 0.7706442577030813,
+          "n_lesion_slices": 395,
+          "dice_lesion_slices": 0.3841642566683461,
+          "dice_all_slices": 0.865939324251786,
+          "n_slices": 4567
+        },
+        {
+          "fold": 3,
+          "cache": {
+            "tp": 61,
+            "fn": 18,
+            "tn": 119,
+            "fp": 97,
+            "sensitivity": 0.7721518987341772,
+            "specificity": 0.5509259259259259,
+            "accuracy": 0.6101694915254238,
+            "ppv": 0.3860759493670886,
+            "f1": 0.5147679324894515,
+            "n": 295
+          },
+          "marksheet": {
+            "tp": 64,
+            "fn": 21,
+            "tn": 116,
+            "fp": 94,
+            "sensitivity": 0.7529411764705882,
+            "specificity": 0.5523809523809524,
+            "accuracy": 0.6101694915254238,
+            "ppv": 0.4050632911392405,
+            "f1": 0.5267489711934156,
+            "n": 295
+          },
+          "auroc_cache": 0.7385724331926864,
+          "auroc_marksheet": 0.7147899159663866,
+          "n_lesion_slices": 404,
+          "dice_lesion_slices": 0.3587960213536363,
+          "dice_all_slices": 0.8572879243338192,
+          "n_slices": 4604
+        },
+        {
+          "fold": 4,
+          "cache": {
+            "tp": 74,
+            "fn": 8,
+            "tn": 139,
+            "fp": 74,
+            "sensitivity": 0.9024390243902439,
+            "specificity": 0.6525821596244131,
+            "accuracy": 0.7220338983050848,
+            "ppv": 0.5,
+            "f1": 0.6434782608695653,
+            "n": 295
+          },
+          "marksheet": {
+            "tp": 77,
+            "fn": 8,
+            "tn": 139,
+            "fp": 71,
+            "sensitivity": 0.9058823529411765,
+            "specificity": 0.6619047619047619,
+            "accuracy": 0.7322033898305085,
+            "ppv": 0.5202702702702703,
+            "f1": 0.6609442060085837,
+            "n": 295
+          },
+          "auroc_cache": 0.8498225123096301,
+          "auroc_marksheet": 0.8521008403361344,
+          "n_lesion_slices": 471,
+          "dice_lesion_slices": 0.39635236949202374,
+          "dice_all_slices": 0.8760743514145851,
+          "n_slices": 4707
+        }
+      ],
+      "pooled": {
+        "cache": {
+          "counts": {
+            "tp": 335,
+            "fn": 73,
+            "tn": 624,
+            "fp": 444,
+            "sensitivity": 0.821078431372549,
+            "specificity": 0.5842696629213483,
+            "accuracy": 0.6497289972899729,
+            "ppv": 0.4300385109114249,
+            "f1": 0.5644481887110362,
+            "n": 1476
+          },
+          "fold_mean": {
+            "sensitivity": 0.8205778966436913,
+            "specificity": 0.5843635889410537,
+            "accuracy": 0.6497549244159414,
+            "f1": 0.5651719186251128
+          },
+          "fold_sd": {
+            "sensitivity": 0.06606078421310937,
+            "specificity": 0.06531381939454711,
+            "accuracy": 0.049828987659446544,
+            "f1": 0.04843122768963418
+          },
+          "auroc_fold_mean": 0.7768635804372981,
+          "auroc_fold_sd": 0.04535422405562384,
+          "auroc_pooled": 0.7737157597121245
+        },
+        "marksheet": {
+          "counts": {
+            "tp": 348,
+            "fn": 77,
+            "tn": 620,
+            "fp": 431,
+            "sensitivity": 0.8188235294117647,
+            "specificity": 0.5899143672692674,
+            "accuracy": 0.6558265582655827,
+            "ppv": 0.4467265725288832,
+            "f1": 0.5780730897009967,
+            "n": 1476
+          },
+          "fold_mean": {
+            "sensitivity": 0.8188235294117648,
+            "specificity": 0.5899932295192959,
+            "accuracy": 0.6558566193311955,
+            "f1": 0.5792086326171051
+          },
+          "fold_sd": {
+            "sensitivity": 0.06686245759238976,
+            "specificity": 0.06922994948625179,
+            "accuracy": 0.053942754085173905,
+            "f1": 0.050651041944228065
+          },
+          "auroc_fold_mean": 0.7729788787552937,
+          "auroc_fold_sd": 0.051589155690226186,
+          "auroc_pooled": 0.7701035428443498
+        }
+      },
+      "dice": {
+        "lesion_slices_fold_mean": 0.3753705168689788,
+        "lesion_slices_fold_sd": 0.030887319670932455,
+        "all_slices_fold_mean": 0.8601545889114435
+      },
+      "fn_split_marksheet": {
+        "total_fn": 77,
+        "fn_among_17_empty_mask": 4,
+        "fn_with_lesion_mask": 73,
+        "the17_flagged_positive": 13,
+        "the17_n": 17
+      }
+    },
+    "gateoff": {
+      "per_fold": [
+        {
+          "fold": 0,
+          "cache": {
+            "tp": 67,
+            "fn": 16,
+            "tn": 134,
+            "fp": 79,
+            "sensitivity": 0.8072289156626506,
+            "specificity": 0.6291079812206573,
+            "accuracy": 0.6790540540540541,
+            "ppv": 0.4589041095890411,
+            "f1": 0.5851528384279476,
+            "n": 296
+          },
+          "marksheet": {
+            "tp": 67,
+            "fn": 18,
+            "tn": 132,
+            "fp": 79,
+            "sensitivity": 0.788235294117647,
+            "specificity": 0.6255924170616114,
+            "accuracy": 0.6722972972972973,
+            "ppv": 0.4589041095890411,
+            "f1": 0.5800865800865801,
+            "n": 296
+          },
+          "auroc_cache": 0.7668420159511284,
+          "auroc_marksheet": 0.7604683579592975,
+          "n_lesion_slices": 462,
+          "dice_lesion_slices": 0.40407210584661774,
+          "dice_all_slices": 0.8588130732294345,
+          "n_slices": 4599
+        },
+        {
+          "fold": 1,
+          "cache": {
+            "tp": 65,
+            "fn": 17,
+            "tn": 114,
+            "fp": 99,
+            "sensitivity": 0.7926829268292683,
+            "specificity": 0.5352112676056338,
+            "accuracy": 0.6067796610169491,
+            "ppv": 0.39634146341463417,
+            "f1": 0.5284552845528456,
+            "n": 295
+          },
+          "marksheet": {
+            "tp": 68,
+            "fn": 17,
+            "tn": 114,
+            "fp": 96,
+            "sensitivity": 0.8,
+            "specificity": 0.5428571428571428,
+            "accuracy": 0.6169491525423729,
+            "ppv": 0.4146341463414634,
+            "f1": 0.5461847389558233,
+            "n": 295
+          },
+          "auroc_cache": 0.7287873582961182,
+          "auroc_marksheet": 0.7320448179271709,
+          "n_lesion_slices": 417,
+          "dice_lesion_slices": 0.35305979827521305,
+          "dice_all_slices": 0.8589132538468855,
+          "n_slices": 4485
+        },
+        {
+          "fold": 2,
+          "cache": {
+            "tp": 60,
+            "fn": 22,
+            "tn": 125,
+            "fp": 88,
+            "sensitivity": 0.7317073170731707,
+            "specificity": 0.5868544600938967,
+            "accuracy": 0.6271186440677966,
+            "ppv": 0.40540540540540543,
+            "f1": 0.5217391304347826,
+            "n": 295
+          },
+          "marksheet": {
+            "tp": 62,
+            "fn": 23,
+            "tn": 124,
+            "fp": 86,
+            "sensitivity": 0.7294117647058823,
+            "specificity": 0.5904761904761905,
+            "accuracy": 0.6305084745762712,
+            "ppv": 0.4189189189189189,
+            "f1": 0.5321888412017167,
+            "n": 295
+          },
+          "auroc_cache": 0.7273560059544257,
+          "auroc_marksheet": 0.7291316526610643,
+          "n_lesion_slices": 395,
+          "dice_lesion_slices": 0.339501784754843,
+          "dice_all_slices": 0.8627333518566419,
+          "n_slices": 4567
+        },
+        {
+          "fold": 3,
+          "cache": {
+            "tp": 63,
+            "fn": 16,
+            "tn": 119,
+            "fp": 97,
+            "sensitivity": 0.7974683544303798,
+            "specificity": 0.5509259259259259,
+            "accuracy": 0.6169491525423729,
+            "ppv": 0.39375,
+            "f1": 0.5271966527196652,
+            "n": 295
+          },
+          "marksheet": {
+            "tp": 64,
+            "fn": 21,
+            "tn": 114,
+            "fp": 96,
+            "sensitivity": 0.7529411764705882,
+            "specificity": 0.5428571428571428,
+            "accuracy": 0.6033898305084746,
+            "ppv": 0.4,
+            "f1": 0.5224489795918368,
+            "n": 295
+          },
+          "auroc_cache": 0.7601383028598218,
+          "auroc_marksheet": 0.7253781512605042,
+          "n_lesion_slices": 404,
+          "dice_lesion_slices": 0.38481494854524834,
+          "dice_all_slices": 0.856747448287505,
+          "n_slices": 4604
+        },
+        {
+          "fold": 4,
+          "cache": {
+            "tp": 67,
+            "fn": 15,
+            "tn": 142,
+            "fp": 71,
+            "sensitivity": 0.8170731707317073,
+            "specificity": 0.6666666666666666,
+            "accuracy": 0.7084745762711865,
+            "ppv": 0.4855072463768116,
+            "f1": 0.609090909090909,
+            "n": 295
+          },
+          "marksheet": {
+            "tp": 69,
+            "fn": 16,
+            "tn": 141,
+            "fp": 69,
+            "sensitivity": 0.8117647058823529,
+            "specificity": 0.6714285714285714,
+            "accuracy": 0.711864406779661,
+            "ppv": 0.5,
+            "f1": 0.6188340807174888,
+            "n": 295
+          },
+          "auroc_cache": 0.8167296461697011,
+          "auroc_marksheet": 0.8186554621848738,
+          "n_lesion_slices": 471,
+          "dice_lesion_slices": 0.40251935804467703,
+          "dice_all_slices": 0.8747793981871412,
+          "n_slices": 4707
+        }
+      ],
+      "pooled": {
+        "cache": {
+          "counts": {
+            "tp": 322,
+            "fn": 86,
+            "tn": 634,
+            "fp": 434,
+            "sensitivity": 0.7892156862745098,
+            "specificity": 0.5936329588014981,
+            "accuracy": 0.6476964769647696,
+            "ppv": 0.42592592592592593,
+            "f1": 0.5532646048109965,
+            "n": 1476
+          },
+          "fold_mean": {
+            "sensitivity": 0.7892321369454354,
+            "specificity": 0.593753260302556,
+            "accuracy": 0.6476752175904719,
+            "f1": 0.55432696304523
+          },
+          "fold_sd": {
+            "sensitivity": 0.033495728597475335,
+            "specificity": 0.05448683336795213,
+            "accuracy": 0.04393262947282402,
+            "f1": 0.040052118234327416
+          },
+          "auroc_fold_mean": 0.759970665846239,
+          "auroc_fold_sd": 0.0364175099073767,
+          "auroc_pooled": 0.7598268708232356
+        },
+        "marksheet": {
+          "counts": {
+            "tp": 330,
+            "fn": 95,
+            "tn": 625,
+            "fp": 426,
+            "sensitivity": 0.7764705882352941,
+            "specificity": 0.5946717411988582,
+            "accuracy": 0.6470189701897019,
+            "ppv": 0.4365079365079365,
+            "f1": 0.558848433530906,
+            "n": 1476
+          },
+          "fold_mean": {
+            "sensitivity": 0.7764705882352942,
+            "specificity": 0.5946422929361318,
+            "accuracy": 0.6470018323408154,
+            "f1": 0.5599486441106891
+          },
+          "fold_sd": {
+            "sensitivity": 0.03429971702850179,
+            "specificity": 0.055305521187343124,
+            "accuracy": 0.044509030621438066,
+            "f1": 0.03949464423002857
+          },
+          "auroc_fold_mean": 0.753135688398582,
+          "auroc_fold_sd": 0.039173039889684125,
+          "auroc_pooled": 0.7524576034029216
+        }
+      },
+      "dice": {
+        "lesion_slices_fold_mean": 0.37679359909331983,
+        "lesion_slices_fold_sd": 0.029258530248766772,
+        "all_slices_fold_mean": 0.8623973050815217
+      },
+      "fn_split_marksheet": {
+        "total_fn": 95,
+        "fn_among_17_empty_mask": 9,
+        "fn_with_lesion_mask": 86,
+        "the17_flagged_positive": 8,
+        "the17_n": 17
+      }
+    }
+  },
+  "mcnemar": {
+    "bv1_vs_baseline_cache": {
+      "overall_correct": {
+        "a_right_b_wrong": 165,
+        "a_wrong_b_right": 172,
+        "p_exact": 0.7438431429107556
+      },
+      "positives_sensitivity": {
+        "a_right_b_wrong": 40,
+        "a_wrong_b_right": 26,
+        "p_exact": 0.10885696440971612
+      },
+      "negatives_specificity": {
+        "a_right_b_wrong": 125,
+        "a_wrong_b_right": 146,
+        "p_exact": 0.22433178897879913
+      }
+    },
+    "bv1_vs_baseline_marksheet": {
+      "overall_correct": {
+        "a_right_b_wrong": 170,
+        "a_wrong_b_right": 167,
+        "p_exact": 0.9132657786989039
+      },
+      "positives_sensitivity": {
+        "a_right_b_wrong": 45,
+        "a_wrong_b_right": 26,
+        "p_exact": 0.03192716208321237
+      },
+      "negatives_specificity": {
+        "a_right_b_wrong": 125,
+        "a_wrong_b_right": 141,
+        "p_exact": 0.35774883281586084
+      }
+    },
+    "bv1_vs_gateoff_cache": {
+      "overall_correct": {
+        "a_right_b_wrong": 157,
+        "a_wrong_b_right": 154,
+        "p_exact": 0.9097297244049836
+      },
+      "positives_sensitivity": {
+        "a_right_b_wrong": 36,
+        "a_wrong_b_right": 23,
+        "p_exact": 0.11747735024505848
+      },
+      "negatives_specificity": {
+        "a_right_b_wrong": 121,
+        "a_wrong_b_right": 131,
+        "p_exact": 0.5708375672009757
+      }
+    },
+    "bv1_vs_gateoff_marksheet": {
+      "overall_correct": {
+        "a_right_b_wrong": 162,
+        "a_wrong_b_right": 149,
+        "p_exact": 0.4962772943967365
+      },
+      "positives_sensitivity": {
+        "a_right_b_wrong": 42,
+        "a_wrong_b_right": 24,
+        "p_exact": 0.03558272445223169
+      },
+      "negatives_specificity": {
+        "a_right_b_wrong": 120,
+        "a_wrong_b_right": 125,
+        "p_exact": 0.7983609834603494
+      }
+    },
+    "gateoff_vs_baseline_cache": {
+      "overall_correct": {
+        "a_right_b_wrong": 159,
+        "a_wrong_b_right": 169,
+        "p_exact": 0.619297492531056
+      },
+      "positives_sensitivity": {
+        "a_right_b_wrong": 28,
+        "a_wrong_b_right": 27,
+        "p_exact": 1.0
+      },
+      "negatives_specificity": {
+        "a_right_b_wrong": 131,
+        "a_wrong_b_right": 142,
+        "p_exact": 0.5451062624444405
+      }
+    },
+    "gateoff_vs_baseline_marksheet": {
+      "overall_correct": {
+        "a_right_b_wrong": 159,
+        "a_wrong_b_right": 169,
+        "p_exact": 0.619297492531056
+      },
+      "positives_sensitivity": {
+        "a_right_b_wrong": 32,
+        "a_wrong_b_right": 31,
+        "p_exact": 1.0
+      },
+      "negatives_specificity": {
+        "a_right_b_wrong": 127,
+        "a_wrong_b_right": 138,
+        "p_exact": 0.5391005025781399
+      }
+    }
+  },
+  "notes": {
+    "empty_mask_patients": [
+      10110,
+      10168,
+      10171,
+      10202,
+      10365,
+      10408,
+      10459,
+      10482,
+      10486,
+      10890,
+      10975,
+      10995,
+      11009,
+      11168,
+      11185,
+      11194,
+      11357
+    ]
+  }
+}

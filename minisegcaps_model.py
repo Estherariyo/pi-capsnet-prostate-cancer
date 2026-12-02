@@ -257,7 +257,7 @@ class MiniSegCaps(nn.Module):
 
     def forward_seg_first(self, x, gate_floor=1.0, gate_ceil=2.0, bypass_prob=0.0):
         """Approach B: segment-then-classify cascade (the reverse direction
-        from Approach A). Literature grounding (chat + Approach B report):
+        from Approach A). Literature grounding (Approach B report):
         a two-stage prostate segmentation-then-PIRADS-grading strategy has
         direct precedent, and the mechanism the literature actually uses is
         attention-gating a *predicted* mask onto classifier features ("

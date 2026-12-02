@@ -12,8 +12,7 @@ own extent means the WHOLE gland is always visible in the fixed output
 frame, at a per-patient zoom level, rather than a fixed physical size that
 can clip larger anatomy. This is leakage-free: the zonal (prostate) mask is
 anatomical and available at inference time without knowing lesion location,
-unlike centering the crop on the lesion itself (rejected for that reason --
-see chat).
+unlike centering the crop on the lesion itself (rejected for that reason).
 
 Everything else (T2W+ADC+zonal-mask input, ADC resampled onto the T2W grid,
 Pooch25 lesion-source fix, ISUP-to-ordinal-rank mapping, coverage diagnostic)
