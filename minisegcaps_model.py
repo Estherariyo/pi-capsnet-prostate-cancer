@@ -170,6 +170,37 @@ class CapsuleBranch(nn.Module):
         recon = self.decoder(ordinal_caps.reshape(b, -1))
         return recon.view(b, self.recon_out_channels, self.recon_hw, self.recon_hw)
 
+    def prob(self, ordinal_caps):
+        return CapsuleLength()(ordinal_caps)
+
+
+class CNNBranch(CapsuleBranch):
+    """Capsule-free ablation of CapsuleBranch. The primary capsules and the two
+    routed conv-capsule layers are replaced by two ordinary 3x3 convolutions
+    with the same output grid (64 channels at 3x3, the same 576 features the
+    capsule grid flattens to), without squash; each ordinal probability is a
+    learned sigmoid readout of its 8-d vector instead of the vector length.
+    Fully connected layers, reconstruction decoder and losses are unchanged."""
+
+    def __init__(self, recon_out_channels=3, recon_hw=100):
+        super().__init__(recon_out_channels, recon_hw)
+        del self.primary, self.conv_caps1, self.conv_caps2
+        self.conv1 = nn.Sequential(nn.Conv2d(BOTTLENECK_C, 64, 3, 1, 1), nn.ReLU(inplace=True))
+        self.conv2 = nn.Sequential(nn.Conv2d(64, 64, 3, 2, 1), nn.ReLU(inplace=True))
+        self.readout_w = nn.Parameter(torch.randn(self.NUM_ORDINAL, self.CAP_DIM) * 0.1)
+        self.readout_b = nn.Parameter(torch.zeros(self.NUM_ORDINAL))
+
+    def forward(self, bottleneck):
+        b = bottleneck.shape[0]
+        f1 = self.conv1(bottleneck)
+        f2 = self.conv2(f1)
+        ordinal = self.fc(f2.reshape(b, -1)).view(b, self.NUM_ORDINAL, self.CAP_DIM)
+        attn = torch.sigmoid(f1.mean(dim=1, keepdim=True))
+        return ordinal, attn
+
+    def prob(self, ordinal):
+        return torch.sigmoid((ordinal * self.readout_w).sum(-1) + self.readout_b)
+
 
 class CapsGRU(nn.Module):
     """GRU across a sequence of neighbouring slices' ordinal-capsule vectors,
@@ -193,11 +224,12 @@ class CapsGRU(nn.Module):
 
 
 class MiniSegCaps(nn.Module):
-    def __init__(self, in_channels=3, patch_hw=100):
+    def __init__(self, in_channels=3, patch_hw=100, cnn_head=False):
         super().__init__()
         self.encoder = Encoder(in_channels)
         self.decoder = Decoder(out_channels=1)
-        self.caps_branch = CapsuleBranch(recon_out_channels=in_channels, recon_hw=patch_hw)
+        branch = CNNBranch if cnn_head else CapsuleBranch
+        self.caps_branch = branch(recon_out_channels=in_channels, recon_hw=patch_hw)
         self.caps_gru = CapsGRU(num_ordinal=CapsuleBranch.NUM_ORDINAL, cap_dim=CapsuleBranch.CAP_DIM)
 
     def forward_single(self, x):
@@ -320,7 +352,7 @@ class MiniSegCaps(nn.Module):
         gated_bottleneck = bottleneck * gate
 
         ordinal_caps, _unused_attn = self.caps_branch(gated_bottleneck)
-        pirads_prob = CapsuleLength()(ordinal_caps)
+        pirads_prob = self.caps_branch.prob(ordinal_caps)
         recon = self.caps_branch.reconstruct(ordinal_caps)
 
         return {

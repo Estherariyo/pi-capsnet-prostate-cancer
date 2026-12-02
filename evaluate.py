@@ -39,7 +39,7 @@ def classification_metrics(y_true, y_pred):
 
 @torch.no_grad()
 def evaluate(model, loader, device, seg_first=False, capsgru=False, gate_floor=1.0, gate_ceil=2.0,
-             dual_pass=False, slice_rows=None):
+             dual_pass=False, slice_rows=None, zero_zonal=False):
     model.eval()
     dices = []
     gated_dices = []
@@ -64,6 +64,9 @@ def evaluate(model, loader, device, seg_first=False, capsgru=False, gate_floor=1
             }
         else:
             x = batch["image"].to(device)
+            if zero_zonal:
+                x = x.clone()
+                x[:, 2] = 0
             seg_gt = batch["mask"].to(device)
             pirads_bits_gt = batch["pirads_bits"].to(device)
             patient_ids = batch["patient_id"]
@@ -154,6 +157,8 @@ def main():
                           "ensemble). Only meaningful for checkpoints trained with "
                           "--gate-bypass-prob > 0; results are reported as a separate JSON "
                           "section alongside the standard single-pass metrics.")
+    ap.add_argument("--cnn-head", action="store_true")
+    ap.add_argument("--zero-zonal", action="store_true")
     ap.add_argument("--dump-slices", default=None,
                      help="optional CSV path: write one row per validation slice (patient_id, "
                           "gt_rank, gt/pred lesion pixels, Dice, P(rank>=3), P(rank>=4)) for the "
@@ -162,7 +167,7 @@ def main():
     args = ap.parse_args()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    model = MiniSegCaps().to(device)
+    model = MiniSegCaps(cnn_head=args.cnn_head).to(device)
     ckpt = torch.load(args.checkpoint, map_location=device)
     model.load_state_dict(ckpt["model"])
 
@@ -174,7 +179,8 @@ def main():
 
     slice_rows = [] if args.dump_slices else None
     results = evaluate(model, loader, device, seg_first=args.seg_first_cascade, capsgru=args.capsgru,
-                        gate_floor=args.gate_floor, gate_ceil=args.gate_ceil, slice_rows=slice_rows)
+                        gate_floor=args.gate_floor, gate_ceil=args.gate_ceil, slice_rows=slice_rows,
+                        zero_zonal=args.zero_zonal)
     if args.dump_slices:
         import csv
         with open(args.dump_slices, "w", newline="") as f:

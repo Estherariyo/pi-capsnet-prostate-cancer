@@ -41,7 +41,7 @@ def build_sample_weights(data_root, split, files):
 
 
 def run_epoch(model, loader, criterion, optimizer, device, train=True, max_steps=None, seg_first=False,
-              gate_floor=1.0, gate_ceil=2.0, gate_bypass_prob=0.0):
+              gate_floor=1.0, gate_ceil=2.0, gate_bypass_prob=0.0, zero_zonal=False):
     model.train(train)
     criterion.train(train)
     totals = {}
@@ -50,6 +50,11 @@ def run_epoch(model, loader, criterion, optimizer, device, train=True, max_steps
         if max_steps is not None and step >= max_steps:
             break
         x = batch["image"].to(device)
+        if zero_zonal:
+            # ablation: the zonal-mask input channel is zeroed; the mask is still
+            # used for cropping and for the reconstruction-loss weighting
+            x = x.clone()
+            x[:, 2] = 0
         seg_gt = batch["mask"].to(device)
         pirads_bits = batch["pirads_bits"].to(device)
         recon_mask = batch["recon_mask"].to(device)
@@ -175,6 +180,12 @@ def main():
                           "for that sample. Keeps the classifier competent on ungated features, the "
                           "regime it faces whenever the decoder misses a lesion at inference. "
                           "Dropout/stochastic-depth-family regularisation; eval is never bypassed.")
+    ap.add_argument("--cnn-head", action="store_true",
+                     help="ablation: replace the capsule layers with ordinary convolutions (CNNBranch)")
+    ap.add_argument("--no-recon", action="store_true",
+                     help="ablation: reconstruction loss weight set to 0")
+    ap.add_argument("--zero-zonal", action="store_true",
+                     help="ablation: zero the zonal-mask input channel")
     ap.add_argument("--positive-extra-aug", action="store_true",
                      help="Approach B v2 lever: apply intensity_jitter (brightness/contrast) on top "
                           "of the usual spatial augmentation, but only for lesion-positive (rank>1) "
@@ -238,8 +249,9 @@ def main():
                                    drop_last=True, **loader_kwargs)
     val_loader = DataLoader(val_ds, batch_size=args.batch_size, shuffle=False, **loader_kwargs)
 
-    model = MiniSegCaps().to(device)
+    model = MiniSegCaps(cnn_head=args.cnn_head).to(device)
     criterion = CombinedLoss(gate_seg_on_gt=args.gated_cascade, gate_min_weight=args.gate_min_weight,
+                              recon_w=0.0 if args.no_recon else 5e-4,
                               uncertainty_weighted=args.uncertainty_weighted,
                               gate_bypass_prob=args.gate_bypass_prob if args.gated_cascade else 0.0).to(device)
     if args.gated_cascade:
@@ -267,6 +279,9 @@ def main():
     if not args.capsgru:
         epoch_kwargs["seg_first"] = args.seg_first_cascade
         epoch_kwargs["gate_bypass_prob"] = args.gate_bypass_prob
+        epoch_kwargs["zero_zonal"] = args.zero_zonal
+    print(f"ablation flags: cnn_head={args.cnn_head} no_recon={args.no_recon} "
+          f"zero_zonal={args.zero_zonal}", flush=True)
 
     best_val = float("inf")
     for epoch in range(1, args.epochs + 1):

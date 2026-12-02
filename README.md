@@ -48,10 +48,21 @@ Over all slices, including lesion-free ones, segmentation Dice is 0.863 ± 0.006
 
 **Bounding-box crop.** Both models were also retrained on a leakage-free crop to the zonal-mask bounding box plus a 15 % margin, which leaves 2 positives without lesion pixels: sensitivity 84.7 % (this work) and 82.8 % (baseline), specificity 57.3 % and 60.4 %, AUROC 0.788 and 0.785. Neither McNemar test is significant (p = 0.38 and p = 0.19). Aggregate numbers are in `results/`, training and evaluation logs in `logs/`.
 
+**Component ablations.** Three further variants of this work each change one component, with the same folds, crop and 300-epoch recipe (manuscript Table 8):
+
+| Variant (mean ± SD) | Sensitivity | Specificity | AUROC | Dice, lesion-positive | Positives detected only by this work / only by the variant |
+|---|---:|---:|---:|---:|---:|
+| This work | 78.8 ± 7.2 % | 59.0 ± 6.9 % | 0.773 ± 0.052 | 0.375 ± 0.031 | |
+| Capsule layers replaced by convolutions (`--cnn-head`) | 75.8 ± 5.3 % | 61.2 ± 2.6 % | 0.773 ± 0.028 | 0.382 ± 0.036 | 47 / 34 (p = 0.18) |
+| No reconstruction loss (`--no-recon`) | 78.4 ± 6.4 % | 56.6 ± 4.5 % | 0.759 ± 0.042 | 0.382 ± 0.034 | 35 / 33 (p = 0.90) |
+| Zonal-mask input channel zeroed (`--zero-zonal`) | 75.5 ± 7.0 % | 57.6 ± 5.9 % | 0.749 ± 0.056 | 0.371 ± 0.042 | 47 / 33 (p = 0.15) |
+
+None differs significantly from the full model (exact McNemar test on the 425 positives). The capsule-free variant reaches the same AUROC, so these runs do not show an advantage specific to the capsule layers. Per-patient analysis: `analysis/ablation_analysis.py`, `results/ablation_analysis.json`.
+
 ## What this is not
 
 - **Not a clinical tool.** Internal cross-validation only; no external cohort, no radiologist study.
-- **Not a full ablation.** The gate is ablated (gate disabled, and stochastic gate bypass at p = 0.15, 0.3 and 0.5). The capsule head, the reconstruction head and the sampler are held constant and not ablated.
+- **Not a definitive ablation.** The gate (disabled, and stochastic bypass at p = 0.15, 0.3 and 0.5), the capsule layers, the reconstruction loss and the zonal-mask input are each ablated in a single five-fold run; the sampler is held constant. Single runs vary by a few points, and no ablation is statistically significant.
 - **Not a reproduction of Jiang et al.'s published numbers.** Their architecture was reimplemented from the paper (no code was released) and retrained on PI-CAI under this study's protocol.
 - **Not a re-release of PI-CAI data.** The slice cache is regenerated locally from data obtained under PI-CAI's non-commercial CC BY-NC 4.0 terms.
 
@@ -78,6 +89,7 @@ Small or low-contrast lesions on which the segmentation decoder does not activat
 | `master_cv_parallel.sh` | Five-fold run of the reimplemented baseline |
 | `master_cv_parallel_segfirst_gateoff.sh` | Gate-disabled ablation (`--gate-floor 1.0 --gate-ceil 1.0`) |
 | `master_cv_parallel_segfirst_bypass.sh`, `run_bypass_ablation.sh` | Stochastic gate-bypass ablation |
+| `master_cv_ablations.sh` | Component ablations: capsule-free, reconstruction-free and zonal-input-free variants, five folds each |
 | `preprocess_picai_cv_bbox.py`, `master_cv_bbox_both.sh` | Bounding-box crop; both models retrained on it |
 | `refeval.sh` | Re-scores saved checkpoints and writes per-slice CSVs |
 | `analysis/` | Patient-level analyses behind the revised tables; inputs are the per-slice CSVs from `evaluate.py --dump-slices` and the PI-CAI marksheet |
@@ -85,7 +97,7 @@ Small or low-contrast lesions on which the segmentation decoder does not activat
 | `results/`, `logs/` | Aggregate results; training and evaluation logs |
 | `dataset_sequence.py` | Slice-sequence loader for a later variant; not used by the runs reported here |
 
-`--gate-floor` and `--gate-ceil` default to 1.0 and 2.0, the reported gate; the gate-disabled ablation sets both to 1.0. `--gate-bypass-prob` is used by the bypass ablation and defaults to 0. Other optional flags (`--capsgru`, `--positive-extra-aug`, `--gated-cascade`, `--uncertainty-weighted`) belong to follow-up experiments and default to off.
+`--gate-floor` and `--gate-ceil` default to 1.0 and 2.0, the reported gate; the gate-disabled ablation sets both to 1.0. `--gate-bypass-prob` is used by the bypass ablation and defaults to 0. The component ablations use `--cnn-head` (capsule layers replaced by two 3×3 convolutions with the same 64×3×3 output and a learned sigmoid readout; pass it to `evaluate.py` as well), `--no-recon` (reconstruction loss weight 0) and `--zero-zonal` (zonal-mask input channel zeroed; pass it to `evaluate.py` as well). All three default to off, and with them off the outputs are unchanged. Other optional flags (`--capsgru`, `--positive-extra-aug`, `--gated-cascade`, `--uncertainty-weighted`) belong to follow-up experiments and default to off.
 
 The shell scripts expect the project under `/workspace/minisegcaps`; edit the paths at the top of each for another location.
 
@@ -123,7 +135,7 @@ python3 run_gradcam_validation.py --data-root cache/fold0/valid --checkpoint ckp
 
 - **Labels.** Case-level ISUP grade group is mapped to a five-level ordinal rank: ISUP 0 → 1, 1 → 2, 2 → 3, 3 → 4, 4 and 5 → 5. A slice carries the case's rank only if it contains annotated lesion pixels; otherwise it is rank 1 (benign). csPCa (ISUP ≥ 2) is therefore rank ≥ 3 and high-grade (ISUP ≥ 3) is rank ≥ 4.
 - **Ordinal prediction.** Four output capsules correspond to the thresholds rank ≥ 2, ≥ 3, ≥ 4, ≥ 5; the predicted rank is 1 plus the number of capsules whose length exceeds 0.5. The patient-level csPCa probability is the maximum over the patient's slices. (Variable names in the code say `pirads`; this is inherited naming from the baseline. The labels are ISUP-derived, not PI-RADS.)
-- **Why capsules?** The capsule classification branch was retained from the baseline architecture to keep the comparison controlled. The original design uses capsules to represent spatial relationships within MRI features; their contribution was not independently ablated here.
+- **Why capsules?** The capsule classification branch was retained from the baseline architecture to keep the comparison controlled. The original design uses capsules to represent spatial relationships within MRI features; replacing them with ordinary convolutions of the same output size gave the same AUROC (0.773) with lower sensitivity and higher specificity, so this study does not show an advantage specific to capsules.
 - **Why sensitivity first?** The intended use is triage in settings where subspecialist readers are scarce and a missed cancer costs more than an unnecessary follow-up. Accuracy is reported but not optimised.
 
 ## Citation
